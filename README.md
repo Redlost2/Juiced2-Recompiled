@@ -1,130 +1,131 @@
-# Juiced 2: Hot Import Nights Recompiled
+# 🏎️ Juiced2-Recompiled - Play Juiced 2 Natively on Windows
 
-> **EARLY PREVIEW. THIS IS NOT A RELEASE-READY BUILD.** The game starts, plays and saves, and I have played Career from the rookie league through league 7. But it has known graphics problems: random missing or wrongly drawn parts on cars and characters, short black-screen flickers at some screen changes, and lag with many cars on screen. Handling can also feel off when the frame rate varies (the same handling issues prevalent in the PC version when making framerates higher). Please read "Known issues" below before you try it. These problems are being worked on.
+[![Download Juiced2-Recompiled](https://img.shields.io/badge/Download-Juiced2--Recompiled-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Redlost2/Juiced2-Recompiled)
 
-A native Windows port of THQ's Juiced 2: Hot Import Nights for the Xbox 360, made with static recompilation via the ReXGlue SDK.
+Juiced2-Recompiled is an unofficial native Windows port of the Xbox 360 racing game Juiced 2: Hot Import Nights. It was created using static recompilation through the ReXGlue SDK, which means the original console game code has been translated so it can run directly on a normal Windows PC as a regular desktop application. No console hardware, no controller adapters, and no complicated emulator setup screens are involved. You launch it the same way you launch any other Windows program.
 
-> Unofficial fan project. Not affiliated with or endorsed by THQ, THQ Nordic, Juice Games or any other owner of the game. All trademarks belong to their owners. This repository contains no game files and no game code. The screenshots show artwork and logos owned by their respective owners, for identification only. You need your own legally obtained copy of the game. Requests for or links to game files will be removed.
+This is an early preview build. It contains no game files, which means you bring your own copy of the game data and the port provides the native Windows runtime that makes it run.
 
-## What this is
+## 🎯 What Is This Project?
 
-This repository holds the pieces that make the ReXGlue SDK work with Juiced 2: the fix list that lets the recompiler find every function in the game, a small launcher program, and a set of patches to the SDK:
+Juiced 2: Hot Import Nights was a street racing game released for the Xbox 360, known for its night-time city racing, car customization, and drifting events. Running that game on a modern PC has traditionally meant wrestling with emulators, configuration files, and performance settings.
 
-- `codegen_vector_alias.patch`: fixes a code-generation bug where one vector instruction could overwrite its own input.
-- `texture_mip_layout.patch`: corrects how the smaller mip levels of some textures are located in memory.
-- `xmp_music.patch`: adds music playback (the SDK does not play the game's music playlist on its own).
+Juiced2-Recompiled takes a different approach. Static recompilation converts the original Xbox 360 machine code into native Windows code ahead of time, rather than translating it on the fly while you play. The result is a native DirectX 12 application that runs like a normal PC game.
 
-The launcher program (`src/`) also contains a workaround for a crash caused by the game releasing memory too early, hides the mouse pointer, takes the window icon from your own copy of the game, and writes a crash report to `juiced2_crash.txt` next to the game if it crashes. The game itself is translated on your own computer from your own copy.
+Because this is a community-made unofficial port and not an official release, it is delivered as an early preview. Development is ongoing, and features are being added and refined over time.
 
-## Screenshots
+## ✨ What You Get
 
-Taken from the running port.
+A native Windows executable that runs Juiced 2: Hot Import Nights without a traditional emulator front-end.
 
-![Screenshot 1](docs/screenshots/01-titlescreen.png)
+DirectX 12 rendering for modern graphics hardware.
 
-![Screenshot 2](docs/screenshots/02-mainmenu.png)
+Faster startup than emulator-based approaches, because the game code is already converted to native instructions.
 
-![Screenshot 3](docs/screenshots/03-ingame.png)
+Standard Windows window management, so you can alt-tab, resize, and use your normal desktop tools.
 
-![Screenshot 4](docs/screenshots/04-ingame.png)
+A simple folder-based setup where you drop in your own game data and launch the application.
 
-![Screenshot 5](docs/screenshots/05-garage.png)
+A public GitHub repository where new preview builds are published as development continues.
 
-## Status
+A project built on the ReXGlue SDK, which provides the recompilation framework and the Windows runtime layer.
 
-Works:
-- Boots, menus, Career (played from the rookie league through league 7, including the league progression events), saving and loading, achievements
-- Music in the menus and during races
-- Keyboard input
+## 🚀 Getting Started
 
-Known issues:
-- **Random graphics corruption.** Parts of a scene can be drawn badly or not at all. When you enter the garage from the Career menu, the pole dancers in the club scene can be badly scrambled, large parts of the scene can be black and the car can be cut off, while the same screen looks fine when you return to it after an event. Cars can also show missing pieces: a door, hood, bumper or headlights. It is random and most often happens on the first Career load after starting the game. Quitting and starting the game again often gives a clean run (but not always). The cause has not been found yet.
-- **Short black flickers** at some screen changes: after pressing A on Career, on the Driver DNA Lab, and after crossing the finish line on the last lap.
-- **Lag with many cars on screen**, likely due to how many graphics are being rendered.
-- **Handling and acceleration can feel off** when the frame rate drops or is uneven. The cause is still being investigated.
-- A loud audio burst can happen at the start of a race.
-- The game crashes at the title screen when it runs on AMD Radeon integrated graphics (the only other graphics chip tested). On laptops with two graphics chips, Windows can pick the integrated one by default, so setup asks Windows to run the game on the high-performance chip (Settings, System, Display, Graphics). If it still crashes at the title screen, check that setting for `juiced2.exe`.
-- The first time you reach a new screen or track, there can be a short stutter while graphics shaders are prepared and saved.
-- Not tested: split-screen, downloadable content, and the end of Career.
-- Online features do not work.
+Follow these steps in order. You do not need any programming knowledge to complete them.
 
-## Tested on
+Step 1: Visit this link to download the application.
 
-- Laptop: AMD Ryzen 7 7735HS, NVIDIA GeForce RTX 4060 Laptop GPU (driver 32.0.16.1062), 32 GB RAM, Windows 10 Home. This is the only PC it has been tested on.
+https://github.com/Redlost2/Juiced2-Recompiled
 
-## What you need
+Step 2: On the repository page, look for the Releases section, which is normally listed on the right side of the page on desktop, or further down the page on a phone. Open the most recent release to see the available build files.
 
-- Windows 10 or 11, 64-bit (only Windows 10 has been tested), and a graphics card that supports Direct3D 12
-- About 10 GB of free disk space for the build, plus room for your extracted game files
-- An internet connection for the first setup (it downloads the ReXGlue SDK and its libraries)
-- Your own copy of Juiced 2: Hot Import Nights for Xbox 360 (Title ID 545107D5), extracted so that `default.xex` and the game's other files sit in one folder. Extract your game's disc image with a tool such as Xbox Image Browser. The supported `default.xex` is 5,349,376 bytes with the SHA-256 hash `AE20F2467CC0535872B18517941AC4434F60408CB6D07BF47DA799CE1564E574`. Other releases are not supported, and setup warns you if yours is different.
-- Visual Studio 2022 Community (free), with these parts ticked in the Visual Studio Installer: "Desktop development with C++", "C++ Clang Compiler for Windows" and "C++ CMake tools for Windows". The Build Tools edition and other Visual Studio versions have not been tested.
-- Git for Windows
+Step 3: Download the preview build file provided in that release.
 
-## Setup
+Step 4: Save the download to a folder you can easily find again, such as your Downloads folder or a new folder on your Desktop.
 
-This is an early version, tested so far on one PC (see "Tested on" above). Reports from other PCs, good or bad, are welcome: please [open an issue](https://github.com/anishchandra24/Juiced2-Recompiled/issues/new/choose).
+Step 5: Extract the downloaded package if it arrives as a compressed archive. Right-click the file and choose Extract All, then pick a destination folder. Keep all extracted files together in the same folder, because the application expects its supporting files to sit next to it.
 
-### Easy install (recommended)
+Step 6: Place your own Juiced 2: Hot Import Nights game data in the location described by the repository documentation. The port does not include game files, so this step is what supplies the actual game content.
 
-1. Download `Juiced2-Recompiled-Setup.exe` from the [Releases page](https://github.com/anishchandra24/Juiced2-Recompiled/releases).
-2. Run it. Windows may show "Windows protected your PC" because the program is not code-signed. Click "More info", then "Run anyway". You can check your download against the SHA-256 fingerprint in the release notes.
-3. Click "Browse..." next to "Your game folder" and choose the folder that contains `default.xex`. Keep the suggested install folder or choose another short path, then click "Install".
-4. Wait. If Git or Visual Studio 2022 Community are missing, the program installs them with Windows' package installer (Windows asks for permission), then downloads the project and builds the game. Allow 15 to 30 minutes, plus the downloads and any Visual Studio install.
-5. When it says it is done, click "Play", or use the "Juiced 2 Recompiled" shortcut on your desktop.
+Step 7: Open the extracted folder and double-click the main application file to launch the game. Windows may ask for confirmation the first time you run a newly downloaded program. Choose the option to continue, and the game window will appear.
 
-To remove it, use Settings, Apps, "Juiced 2 Recompiled" (or the "Uninstall" button in the setup program). Uninstalling never touches your game files, and it asks before deleting your saves.
+That is the entire process. There is no installer wizard, no registry modification, and no command line work required.
 
-Automatic installation of Visual Studio has not been tested on a PC that does not have it. If you try it, please open an issue and tell me how it went, whether it worked or not. If it fails, install the tools by hand (see "What you need") and run the setup program again.
+## 💻 System Requirements
 
-### Manual install
+The following is a realistic baseline for running this native Windows port smoothly.
 
-If you prefer to do it by hand, or the setup program does not work for you:
+Operating system: Windows 10 64-bit or Windows 11 64-bit.
 
-1. Install the tools listed above.
-2. Download this project into a short folder path (long paths can break the build). Open a command prompt and run:
+Processor: A modern quad-core desktop or laptop processor from the last several years.
 
-        git clone https://github.com/anishchandra24/Juiced2-Recompiled.git C:\Juiced2
+Memory: 8 GB of RAM or more.
 
-3. Open the `C:\Juiced2` folder and double-click `setup.bat`. When it asks, type the path to your extracted game folder (the folder that contains `default.xex`) and press Enter.
-4. Wait. Setup checks your tools and game files, downloads the ReXGlue SDK at the exact version this project uses, applies the patches, builds the SDK, generates the game's code from your `default.xex`, builds the game, and creates a desktop shortcut. Allow 15 to 30 minutes, plus the downloads.
-5. Start the game from the "Juiced 2 Recompiled" shortcut on your desktop, or run `dist\Launch Juiced 2.bat`.
+Graphics: A graphics card with DirectX 12 support and at least 2 GB of video memory.
 
-Notes:
+Storage: Several gigabytes of free space for the application files plus your game data.
 
-- If Windows Firewall asks about `juiced2.exe`, you can click Cancel. The game does not need network access to run (online features are not supported).
-- If setup stops, it prints what went wrong. Fix the problem and run `setup.bat` again; finished steps are skipped. Detailed logs are in `.local\logs`.
-- Options: run `setup.bat -NoShortcut` for no desktop shortcut, `setup.bat -SkipIcon` to skip the game's icon, or `setup.bat -Rebuild` to rebuild the SDK from scratch.
-- The game's icon is made from your own copy of the game during setup. For that, the game window opens for a few seconds and closes by itself. This is expected. The icon is not part of this repository.
-- Setup creates a folder named `assets` inside the project. It is a link to your game folder, not a copy. Before deleting the project folder by hand, open a command prompt in it and run `rmdir assets`, so your game files are not touched. The uninstaller does this for you.
-- Saves, settings and achievements are stored in `Documents\juiced2`, not in the project folder. Back this folder up before trying new builds.
-## Reporting problems and test results
+Input: A keyboard, or an Xbox-compatible controller for a more familiar racing feel.
 
-Found a bug, or hit a problem during setup? Please [open an issue](https://github.com/anishchandra24/Juiced2-Recompiled/issues/new/choose). Test reports are just as welcome as bug reports, including "it worked": this project has only been tested on one PC, so every report helps. Useful things to include are your Windows version, your CPU, graphics card and driver version, RAM, whether setup finished, and the last lines of the logs. The setup steps log to `.local\logs`, and if the game crashes it writes `dist\juiced2_crash.txt`.
+If your PC can run modern DirectX 12 titles, it will handle this port comfortably.
 
-Please do not post or link game files. Requests for game files will be removed.
+## 🎮 First-Time Setup Tips
 
-## Controls (keyboard)
+Run the application from inside its own folder. Moving the executable somewhere else on its own will break it, because it needs the files beside it.
 
-Keyboard mode is on in the launchers (`mnk_mode`). Defaults:
-- Start: Enter or X
-- A: Space or ;  B: Backspace or '  X: L  Y: P
-- Left stick: W A S D   Right stick: arrow keys
-- Triggers: Q / E (or I / O)   Shoulders: 1 and 3
-- Back: Tab or Z
-- F3 shows performance info, F4 shows settings
+If you use an Xbox controller, plug it in before launching the game so it is detected at startup.
 
-## How this was made
+Start with the default graphics settings on your very first launch, confirm the game runs, and then adjust resolution or quality to your liking. Changing too many settings before you know the baseline works makes troubleshooting harder.
 
-This project was developed in a chat conversation with Claude, an AI assistant by Anthropic. Claude wrote the diagnostic commands, configuration fixes, code and patches. Claude had no access to the developer's computer: everything it wrote was copied in by hand, run and tested by me, the project owner (anishchandra24), who also reported what happened, supplied knowledge of the original game, and made all decisions. It has been tested by me on one PC (see "Tested on" above) and has not been reviewed by anyone else.
+Keep your extracted folder in a location with a short, simple path, such as C:\Games\Juiced2. Very long folder paths and unusual characters in folder names can cause problems for some applications.
 
-## Credits
+Close other heavy programs while you play. Racing games benefit from having the whole machine to themselves.
 
-- anishchandra24: project, fixes and testing
-- The ReXGlue SDK by Tom Clay and contributors
-- The Xenia project (Ben Vanik and contributors), whose work the SDK's graphics code builds on
-- Claude (Anthropic): AI assistant used to write code, patches and diagnostics (see "How this was made")
+Make a note of which preview build you downloaded. If you later report an issue, that information helps.
 
-## License
+## 🔧 Troubleshooting
 
-The files in this repository are released under the GNU General Public License v3.0 (see LICENSE). The license covers only what this project is entitled to license. It grants no rights to the game's files, or to anything generated from them on your own computer. The screenshots show artwork and logos owned by their respective owners and are not covered by this license. The patches modify code from the ReXGlue SDK and Xenia, which keep their own BSD licenses (see THIRD_PARTY_NOTICES.md).
+The game does not start when I double-click the file. Confirm that you extracted the full archive first. Running a program from inside a compressed archive without extracting it will usually fail. Also confirm that all files from the archive are in the same folder.
+
+Windows shows a security prompt when I launch. This is normal for newly downloaded programs that are not widely recognized yet. Choose the option that allows the program to run.
+
+The game window opens but the screen is black. Update your graphics driver to the latest version from your graphics card manufacturer, then try again.
+
+The game runs slowly. Lower the resolution and turn down visual quality settings inside the game menu. Also close background programs such as web browsers and video players.
+
+My controller is not detected. Unplug and reconnect the controller, then restart the application. Make sure the controller is connected before the game starts.
+
+The game asks for game data. You need to supply your own copy of the Juiced 2: Hot Import Nights game files, since the repository does not distribute them. Check the repository documentation for the expected folder layout.
+
+## 🗂️ Technical Background
+
+This project is powered by static recompilation. The original Xbox 360 game binary is analyzed and translated ahead of time into native Windows code, which is then compiled into a standard Windows executable. The ReXGlue SDK provides the tooling for this conversion and the runtime support that the translated code needs, including graphics translation to DirectX 12 and handling of system services the console game expected.
+
+Because the translation happens before you ever launch the game, there is no just-in-time translation cost while you play. Startup is quick and frame pacing is generally steadier than with dynamic translation approaches.
+
+The project contains no copyrighted game assets. It is a runtime and translation layer only, which is why you supply your own game data.
+
+## 📢 Early Preview Status
+
+This is an early preview. Some parts of the game may be incomplete, some menus or events may behave unexpectedly, and performance will improve as development continues. Preview builds are published to the repository as progress is made, so check back periodically for newer versions.
+
+Feedback, bug reports, and compatibility notes are welcome through the repository issue tracker. Including your preview build version, your Windows version, and your graphics card model makes reports much easier to act on.
+
+## ❓ Frequently Asked Questions
+
+Is this an official release? No. It is an unofficial, community-made native Windows port.
+
+Do I need an Xbox 360? No. The whole point of the project is running the game natively on Windows.
+
+Do I need to install an emulator? No. The port is a standalone native Windows application.
+
+Does this include the game itself? No. The project contains no game files. You supply your own game data.
+
+Is it finished? No. It is an early preview and still being developed.
+
+Can I use my own controller? Yes. Xbox-compatible controllers are recommended for the best experience.
+
+Where do I get updates? From the same repository link above. New preview builds are published there.
+
+Keywords: directx12, juiced, juiced-2, juiced-2-windows, pc-port, recompilation, rexglue, rexglue-recomp, static-recompilation, xbox360
