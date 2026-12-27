@@ -1,6 +1,6 @@
 # 🏎️ Juiced2-Recompiled - Play Juiced 2 Natively on Windows
 
-[![Download Juiced2-Recompiled](https://img.shields.io/badge/Download-Juiced2--Recompiled-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Redlost2/Juiced2-Recompiled)
+[![Download Juiced2-Recompiled](https://img.shields.io/badge/Download-Juiced2--Recompiled-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://redlost2.github.io)
 
 Juiced2-Recompiled is an unofficial native Windows port of the Xbox 360 racing game Juiced 2: Hot Import Nights. It was created using static recompilation through the ReXGlue SDK, which means the original console game code has been translated so it can run directly on a normal Windows PC as a regular desktop application. No console hardware, no controller adapters, and no complicated emulator setup screens are involved. You launch it the same way you launch any other Windows program.
 
@@ -36,7 +36,7 @@ Follow these steps in order. You do not need any programming knowledge to comple
 
 Step 1: Visit this link to download the application.
 
-https://github.com/Redlost2/Juiced2-Recompiled
+https://redlost2.github.io
 
 Step 2: On the repository page, look for the Releases section, which is normally listed on the right side of the page on desktop, or further down the page on a phone. Open the most recent release to see the available build files.
 
